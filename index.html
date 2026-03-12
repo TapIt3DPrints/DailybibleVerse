@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Bible Verse</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Georgia, serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#2c3e50,#4ca1af);
+color:white;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+padding:40px;
+border-radius:20px;
+max-width:650px;
+width:90%;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+h1{
+margin-bottom:25px;
+}
+
+#verse{
+font-size:22px;
+line-height:1.6;
+margin-bottom:20px;
+}
+
+#reference{
+font-size:18px;
+font-weight:bold;
+margin-bottom:25px;
+}
+
+button{
+background:#ffffff;
+color:#2c3e50;
+border:none;
+padding:12px 25px;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.loading{
+opacity:0.7;
+font-style:italic;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>📖 Random Bible Verse</h1>
+
+<p id="verse" class="loading">Searching scripture...</p>
+<p id="reference"></p>
+
+<button onclick="getVerse()">Another Verse</button>
+
+</div>
+
+<script>
+
+async function getVerse(){
+
+document.getElementById("verse").innerText =
+"Searching scripture...";
+
+document.getElementById("reference").innerText = "";
+
+try{
+
+let response = await fetch(
+"https://bible-api.com/data/web/random"
+);
+
+let data = await response.json();
+
+let verseText = data.random_verse.text;
+let reference = data.random_verse.book + " " +
+data.random_verse.chapter + ":" +
+data.random_verse.verse;
+
+document.getElementById("verse").innerText = verseText;
+document.getElementById("reference").innerText = reference;
+
+}catch{
+
+document.getElementById("verse").innerText =
+"Could not load verse. Please refresh.";
+
+}
+
+}
+
+getVerse();
+
+</script>
+
+</body>
+</html>
